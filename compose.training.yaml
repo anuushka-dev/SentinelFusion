@@ -1,0 +1,19 @@
+services:
+  training:
+    profiles: ["training"]
+    build:
+      context: .
+      args:
+        VISION_EXTRA: vision-cpu
+        TRAINING: 1
+    network_mode: none
+    volumes:
+      - application_state:/var/lib/sentinelfusion
+      - "${SENTINELFUSION_INPUT_DIR:-./data/import}:/input:ro"
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=512m"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      disable: true
+    command: ["sentinelfusion", "doctor"]

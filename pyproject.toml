@@ -1,0 +1,74 @@
+[project]
+name = "sentinelfusion"
+version = "0.1.0"
+description = "Local SentinelFusion network and person-monitoring runtime"
+requires-python = ">=3.14,<3.16"
+dependencies = [
+    "fastapi==0.165.2",
+    "numpy==2.5.5",
+    "pillow>=12,<14",
+    "psutil>=7,<9",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "uvicorn==0.55.0",
+    "websockets>=15,<18",
+    "xgboost-cpu==3.4.1",
+]
+
+[project.optional-dependencies]
+vision-cpu = ["torch==2.14.1", "torchvision==0.29.1"]
+vision-cuda = ["torch==2.14.1", "torchvision==0.29.1"]
+
+[project.scripts]
+sentinelfusion = "sentinelfusion.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx2==2.18.0",
+    "hypothesis>=6,<7",
+    "mypy>=1.19,<3",
+    "pytest>=9,<11",
+    "ruff>=0.15,<1",
+]
+ml = ["pyarrow==26.0.1", "scikit-learn==1.9.1"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+conflicts = [[{ extra = "vision-cpu" }, { extra = "vision-cuda" }]]
+
+[tool.uv.sources]
+torch = [{ index = "torch-cpu", extra = "vision-cpu" }, { index = "torch-cuda", extra = "vision-cuda" }]
+torchvision = [{ index = "torch-cpu", extra = "vision-cpu" }, { index = "torch-cuda", extra = "vision-cuda" }]
+
+[[tool.uv.index]]
+name = "torch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "torch-cuda"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[build-system]
+requires = ["uv_build==0.13.13"]
+build-backend = "uv_build"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E4", "E7", "E9", "F", "I", "SIM", "UP"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["psutil", "pyarrow", "pyarrow.*", "sklearn", "sklearn.*", "torchvision", "torchvision.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"

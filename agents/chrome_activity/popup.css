@@ -1,0 +1,5 @@
+body { width: 265px; padding: 12px; font: 14px system-ui; color: #e3eeee; background: #152124; }
+#observation { overflow-wrap: anywhere; color: #92e4b9; }
+h1 { font-size: 18px; } label { display: block; margin: 12px 0; }
+input, button { box-sizing: border-box; width: 100%; padding: 8px; margin-top: 4px; }
+button { background: #92e4b9; color: #152124; border: 0; border-radius: 5px; cursor: pointer; }

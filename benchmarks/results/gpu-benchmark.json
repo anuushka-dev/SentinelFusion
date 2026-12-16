@@ -1,0 +1,29 @@
+{
+  "host": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.15.2",
+  "runs": 40,
+  "created_at": "2026-12-07T22:20:41.155690+00:00",
+  "fusion_fixture": {
+    "p50_ms": 0.015157998859649524,
+    "p95_ms": 0.0796390013420023,
+    "p99_ms": 0.10005700460169464
+  },
+  "network_fixture": {
+    "model": "xgboost",
+    "p50_ms": 0.3094185049121734,
+    "p95_ms": 0.4495350003708154,
+    "p99_ms": 0.4671400020015426
+  },
+  "vision_fixture": {
+    "device": "cuda",
+    "model": "ssdlite-coco",
+    "workload": "blank 320x320 synthetic RGB; three warmups",
+    "p50_ms": 98.95813600087422,
+    "p95_ms": 132.00816400058102,
+    "p99_ms": 135.2588369991281,
+    "frames_per_second": 9.701673312692124,
+    "peak_allocated_mib": 48.5517578125,
+    "peak_reserved_mib": 84.0
+  },
+  "process_rss_mib": 1298.90234375
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "bidirectional-flow-1",
+  "feature_order": ["duration_us", "packets_forward", "packets_backward", "destination_port"],
+  "features": {
+    "duration_us": { "type": "integer", "unit": "microseconds", "min": 0, "max": 600000000 },
+    "packets_forward": { "type": "integer", "unit": "packets", "min": 1, "max": 1000000 },
+    "packets_backward": { "type": "integer", "unit": "packets", "min": 0, "max": 1000000 },
+    "destination_port": { "type": "integer", "unit": "port number", "min": 0, "max": 65535 }
+  },
+  "direction": "first observed transport packet; TCP requires a visible opening SYN",
+  "missing_value_policy": "reject",
+  "observed_window": "elapsed monotonic time between first and last packet in the finalized flow"
+}

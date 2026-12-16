@@ -1,0 +1,16 @@
+services:
+  foundation:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      NETWORK_MODEL_ID: "${NETWORK_MODEL_ID:-}"
+      WINDOWS_INGEST_ENABLED: "${WINDOWS_INGEST_ENABLED:-false}"
+    volumes:
+      - application_state:/var/lib/sentinelfusion
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  application_state:

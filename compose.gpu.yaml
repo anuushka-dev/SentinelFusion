@@ -1,0 +1,9 @@
+services:
+  foundation:
+    build:
+      args:
+        VISION_EXTRA: vision-cuda
+    gpus: all
+    environment:
+      VISION_ENABLED: "true"
+      VISION_DEVICE: cuda

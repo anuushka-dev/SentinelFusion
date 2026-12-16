@@ -1,0 +1,4 @@
+# Supply the path to a local licensed, consented scene manifest when training.
+method = "fine-tune"
+device = "cpu"
+epochs = 2

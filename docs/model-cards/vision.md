@@ -1,0 +1,7 @@
+# Vision model card · SSDLite320 MobileNetV3
+
+The recommended initial detector uses the official TorchVision COCO SSDLite checkpoint with SHA-256 `a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2`. SentinelFusion verifies the complete hash, loads a weights-only checkpoint into a predefined architecture and retains only COCO person outputs above the configured threshold. The local preview stays in the browser. Inference frames enter an authenticated, bounded local channel and are discarded after detection.
+
+CPU inference was measured on 320×320 synthetic blank frames. The benchmark establishes runtime cost and a functional artifact load. Real camera validation, person recall and count errors require an approved scene-separated dataset and an operator-initiated camera session. SSDLite accuracy and original COCO performance claims come from the vendor; detector-library licensing and weight/dataset terms remain separate. No weights are redistributed with this checkout. [TorchVision SSDLite](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html) · [TorchVision weights notes](https://docs.pytorch.org/vision/stable/models.html)
+
+The local training CLI supports fine-tuning and scratch training from a consented annotation manifest with scene-disjoint train, validation and test splits. Both outputs use a separate experimental registry entry. See [vision training](../gpu-training.md).

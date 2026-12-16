@@ -1,0 +1,34 @@
+# Security review
+
+8 December 2026 · SentinelFusion 0.1.0 local candidate
+
+## Verified controls
+
+| Area | Evidence |
+| --- | --- |
+| Access | Default WSL bind is `127.0.0.1`. The Docker publish rule also uses Windows loopback only. Automated tests reject an unauthenticated operator request, a foreign Origin, a used pairing code and unauthenticated Windows sensor ingestion. The browser uses an HttpOnly, SameSite cookie. |
+| Limits | Tests cover a full event queue, sensor body size, invalid JPEG/PNG and unavailable vision. The runtime also bounds replay batches, session attempts, camera leases, image bytes and dimensions, event history and replay pagination. |
+| Artifact integrity | The registry tests reject a modified model and require explicit experimental opt-in. The local release uses audited data hashes, declarative network artifacts and restricted tensor loading for the approved checkpoint. |
+| Storage and privacy | Frame decoding and person inference are transient. The stored schema contains derived counts, bounded events and digests of expiring credentials. Camera startup requires a browser gesture. Simulated denial was exercised in Chrome. Real allowed and revoked browser permissions remain open. |
+| Container | CPU test used an unprivileged process, a read-only filesystem, all capabilities dropped and no-new-privileges. A second test used `--network none`. |
+| Dependency advisories | The base Python lock export passed `pip-audit` with no known findings. `npm audit --audit-level=high` reported zero vulnerabilities. These runs cover the default Python runtime and locked frontend dependencies. |
+
+## Live inspection privacy
+
+The paired dashboard can display the monitored Windows device name, its adapter addresses, TCP endpoints, available process names and a short packet-metadata window. Anyone with an active paired operator session can read this view. Stop the Windows monitor to clear these details and its app watch list. The optional Chrome extension uses a separate expiring ingest credential and reports a focused HTTP(S) hostname or a sharing-state change. With separate per-page consent, it also sends aggregate transfer bytes and entry counts. The producer payload excludes full URLs, titles, query strings and request lists. Page counters, app usage, hostnames, raw endpoint addresses, MACs and process names stay out of the event database. Durable event fields include timestamps, the interface label, counter deltas, flow features and alert evidence references. A service review can retain its well-known destination port. [Monitoring coverage and retention](network-monitoring.md)
+
+## Phone notifications
+
+Delivery starts disabled for a fresh state directory. In the paired dashboard under **Alert tools**, choose **Create phone topic**, subscribe to that topic on the ntfy.sh service in the phone app, then choose **Enable phone alerts**. Creating a topic generates a random 128-bit identifier locally. Subscribing in the phone app connects that device to the provider. The backend saves the topic and enablement in `phone-alerts.json` in the WSL state directory so the choice survives a restart. Treat the topic like a shared password. Anyone who learns it can subscribe or publish.
+
+After a new live alert is committed locally, the enabled backend can send one generic notice over HTTPS to the fixed ntfy.sh destination. **Send test to phone** sends a distinct generic test message. The provider receives the topic, request timing and the ordinary network address of the connection. The message omits alert evidence, device identifiers, network endpoints, sites and camera data. Keep the topic out of screenshots, shared logs and backups accessible to others. **Disconnect phone** turns off future sends and clears the saved topic. A subsequent setup generates a fresh topic. Previously delivered messages can remain with the provider or subscriber.
+
+The sender allows one request in flight. After any attempt, live dispatch waits at least 60 seconds and an explicit phone test waits at least 10 seconds. A failed or rate-limited live notification has no queued retry. Local alerts remain available in history even when phone delivery fails. **Accepted by ntfy** means the server returned HTTP success. Verify receipt on the phone itself. The implementation has no handset acknowledgement or durable delivery outbox, both relevant when assessing the roadmap’s offline-recovery gate. [Sender](../src/sentinelfusion/phone.py) · [Operator API](../src/sentinelfusion/api/app.py) · [Mock delivery and isolation tests](../tests/test_monitor.py)
+
+## Image and release disposition
+
+An offline Trivy 0.77.0 scan of the first built CPU image reported 59 high-severity advisory records, zero critical records, and zero high or critical secret findings. Counts include package-level duplicates. The scanner also warned that third-party SBOM components and vendor severity fallback can affect interpretation. Docker Scout was rejected by automatic approval review because of potential external disclosure. The image was inspected locally using a saved image archive and a previously downloaded public advisory database. [Trivy offline scan documentation](https://trivy.dev/docs/latest/guide/references/configuration/cli/trivy_image/)
+
+The Dockerfile installs the Debian security builds of OpenSSL and zstd and uninstalls pip from the active runtime filesystem. The rescan of `sha256:ab492a61bee927cb435d1a1bead7f62926c1dcf56e78f5979dbb062196f7c608` reported 47 high records, zero critical records and zero high or critical secret findings. The remaining records cover Debian components such as util-linux, SQLite, acl, ncurses, systemd libraries and perl-base. The scanner lists no fixed version for those entries. Debian's tracker confirms that the Trixie packages for the cited util-linux and SQLite issues remain unpatched. The scan script exited 1, so the release gate stays **FAILED** until the findings have fixes or a reviewed disposition. [Debian OpenSSL advisory](https://security-tracker.debian.org/tracker/DSA-6682-1) · [Debian zstd advisory](https://security-tracker.debian.org/tracker/DSA-6657-1) · [Debian util-linux tracker](https://security-tracker.debian.org/tracker/CVE-2026-76642) · [Debian SQLite tracker](https://security-tracker.debian.org/tracker/source-package/sqlite3)
+
+Reproduce the image check from Ubuntu using `bash scripts/scan-image.sh LOCAL_IMAGE`. The command checks the scanner archive digest, fetches the public advisory database separately, scans the image locally, and fails on high or critical findings. The hosted CI workflow includes this check and remains unexecuted. Keep the legacy archive private and have the owner confirm historical credential disposition before sharing anything from it. The [third-party notices](third-party-notices.md) explain the open distribution review.

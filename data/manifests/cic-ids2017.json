@@ -1,0 +1,16 @@
+{
+  "dataset": "CIC-IDS2017 local derivative",
+  "provider": "Canadian Institute for Cybersecurity, University of New Brunswick",
+  "provider_url": "https://www.unb.ca/cic/datasets/ids-2017.html",
+  "terms_url": "https://www.unb.ca/cic/datasets/",
+  "archive_member": "Cyber_Risk_Detection_System/data/processed/combined_cleaned.parquet",
+  "acquisition": "Existing local archive audited in Phase 00. Original upstream file names and acquisition hashes were unavailable.",
+  "member_bytes": 318287646,
+  "member_sha256": "7cb48d9995a1236462a325781be9703852def4bcdcbdf47e40fbcf02c5ba17b8",
+  "prepared_sha256": "50ad437b0e0236b5c2e9467621ab7833b44b5fc5ce6b3231303719cbd8e23318",
+  "feature_version": "bidirectional-flow-1",
+  "seed": 42,
+  "projection_rows": 150000,
+  "capture_group_metadata": "unavailable",
+  "redistribution": "This repository contains only the acquisition manifest. Retain the dataset and paper citation with any permitted use."
+}

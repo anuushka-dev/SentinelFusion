@@ -1,0 +1,5 @@
+# All relative paths resolve from the configured state directory.
+prepared_dir = "data"
+models_dir = "models"
+report = "reports/network-evaluation.json"
+include_torch = true

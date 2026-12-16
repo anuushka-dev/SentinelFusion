@@ -1,0 +1,8 @@
+services:
+  foundation:
+    build:
+      args:
+        VISION_EXTRA: vision-cpu
+    environment:
+      VISION_ENABLED: "true"
+      VISION_DEVICE: cpu

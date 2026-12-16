@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "SentinelFusion site sharing",
+  "version": "1.3.0",
+  "description": "Show the focused Chrome hostname and optional page transfer totals on your paired local dashboard.",
+  "permissions": ["storage", "alarms", "scripting", "activeTab"],
+  "optional_permissions": ["tabs"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "incognito": "not_allowed",
+  "background": {"service_worker": "worker.js", "type": "module"},
+  "action": {"default_title": "SentinelFusion site sharing", "default_popup": "popup.html"}
+}

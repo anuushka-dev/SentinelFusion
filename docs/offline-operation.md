@@ -1,0 +1,7 @@
+# Offline operation and recovery
+
+The installed app needs its compiled dashboard assets, approved local weights and optional network model manifests. Startup does not fetch packages, models, fonts or telemetry. The browser stream, local API, selected sensor statuses and internet reachability are independent. The local deployment reports internet as unprobed and makes no public reachability requests.
+
+SQLite persists events, alerts and hashed credentials on a Linux-local filesystem. Managed WSL Python enables WAL on SQLite 3.54.1. Container SQLite 3.46.1 uses rollback journaling. Committed cursors allow reconnect and bounded history backfill. An expired cursor renews the client snapshot. Missing models and unmapped devices expose unavailable state. Camera data expires as soon as its current session terminates or becomes stale.
+
+Local detection, simulation and alert history work offline. Optional phone notifications require explicit setup in the dashboard and Internet access to ntfy.sh. Live alerts use best-effort delivery, with a minimum of 60 seconds between automatic sends and no offline retry queue. The dashboard reports failed attempts. The Linux state directory stores the topic and enable setting in an owner-only file. The earlier CPU image ran with Docker `--network none` and a read-only root filesystem. From inside the container, readiness, the dashboard, pairing, verified XGBoost selection and replay scoring worked over loopback. Submitting the same replay twice persisted one observation and one prediction, with empty live history.

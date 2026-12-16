@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SentinelFusion site sharing</title>
+<link rel="stylesheet" href="popup.css"></head>
+<body><h1>Share active site</h1><p>Send the focused tab's hostname to your local dashboard while sharing is on.</p>
+<form id="form" hidden><p>Open and pair the local dashboard in this Chrome profile, then start sharing.</p>
+<details><summary>Connection options</summary>
+<label>Local port<input id="port" type="number" min="1024" max="65535" value="8000" required></label>
+<label>Dashboard token (optional)<input id="token" type="password" autocomplete="off"></label>
+<p>Enter a token from Connect Chrome to pair manually.</p></details>
+<button id="start">Start sharing</button></form><button id="stop" hidden>Stop sharing</button>
+<button id="check" hidden>Check connection</button>
+<div id="measurement" hidden>
+  <p>On a website, opt in to count visible transfers on this document. Updates pause when you switch away and end on reload, a new document or 90 seconds away. Missing sizes and streaming video can leave gaps.</p>
+  <button id="measure">Measure this tab</button>
+</div>
+<p id="observation" hidden></p>
+<p id="status" role="status">Checking dashboard connection…</p><p id="receiver" hidden></p>
+<script src="popup.js"></script></body></html>

@@ -1,0 +1,41 @@
+name: SentinelFusion CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sync and test Linux CPU environment
+        run: |
+          bash scripts/setup-wsl.sh
+          uv_bin="$(bash scripts/setup-wsl.sh --print-uv)"
+          bin="$(bash scripts/setup-wsl.sh --print-env)/bin"
+          export UV_PROJECT_ENVIRONMENT="$(bash scripts/setup-wsl.sh --print-env)"
+          "$uv_bin" sync --locked --group ml --extra vision-cpu
+          "$bin/ruff" check src tests benchmarks scripts
+          "$bin/ruff" format --check src tests benchmarks scripts
+          "$bin/mypy" src
+          "$bin/pytest" -q
+          for script in scripts/*.sh; do bash -n "$script"; done
+          "$bin/python" scripts/check-doc-links.py
+      - name: Audit locked dashboard dependencies
+        run: npm --prefix frontend audit --audit-level=high
+      - name: Build and smoke-test CPU image
+        run: |
+          trap 'docker compose down' EXIT
+          docker compose up --build --wait --wait-timeout 60
+          curl --fail http://127.0.0.1:8000/api/v1/readiness
+          curl --fail http://127.0.0.1:8000/
+          docker compose exec -T foundation sentinelfusion doctor
+      - name: Scan the local image and fail on high or critical findings
+        run: bash scripts/scan-image.sh "$(docker compose config --images)"

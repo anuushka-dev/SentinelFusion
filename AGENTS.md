@@ -1,0 +1,9 @@
+# SentinelFusion repository instructions
+
+Follow the [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), and [phase acceptance matrix](docs/acceptance-matrix.md). Work within the approved phase and stop at its review gate. Preserve source changes and existing artifacts. Check repository status where available and report actual evidence, failures and blockers. Track outcomes with the blueprint’s status labels.
+
+Use Ubuntu on WSL2 for package management, development, Python services, tests and training. Keep the Windows browser responsible for camera permission and preview. Collect Windows traffic evidence through an authorized Windows-side sensor with measured coverage. `NIDS` is the implementation workspace and the sibling prototype is the migration reference. Use the project setup script to keep the WSL virtual environment on the Linux filesystem. Keep writable runtime state on the Linux filesystem when it is added.
+
+Build the smallest complete change for the phase. Prefer typed interfaces, bounded resources, deterministic tests, explicit failure states and reuse of verified existing logic. Update project docs with the behavior and evidence. Verify dependencies and licenses with authoritative sources. Keep CPU operation available and measure target-GPU behavior on the 4 GB device.
+
+Keep capture opt-in and passive, frame processing ephemeral, and external delivery disabled by default. Keep live and replay events distinct. Never fabricate telemetry, confidence, scores or verification results. Load only vetted model formats and artifacts. Keep real secrets, private telemetry, captured frames and large binaries out of Git. Preserve the original prototype snapshot, and never publish, push, deploy, change system networking/drivers, or perform destructive operations without authorization.

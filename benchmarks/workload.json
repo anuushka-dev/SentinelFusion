@@ -1,0 +1,21 @@
+{
+  "suite": "sentinelfusion-local-1",
+  "host": "Ubuntu on WSL2, local RTX 3050 Laptop GPU with 4096 MiB",
+  "archive_model": "xgboost selected on grouped validation",
+  "vision_model": "ssdlite-coco",
+  "workloads": [
+    { "name": "fusion_fixture", "input": "same-time allowlisted test prediction and qualifying count" },
+    { "name": "network_fixture", "input": "bounded numeric flow feature vector", "warmup": 1 },
+    { "name": "vision_fixture", "input": "blank synthetic RGB image", "resolution": [320, 320], "warmup": 3 },
+    { "name": "http_sequential", "input": "one local health endpoint client, sequential requests" },
+    {
+      "name": "replay_pipeline",
+      "input": "12 groups of 32 synthetic flow and count pairs, then a 96-input burst into a 64-event queue",
+      "model": "temporary constant-score logistic test fixture",
+      "record": ["batch drain time", "durable alert count", "accepted and dropped observations"]
+    }
+  ],
+  "default_runs": 40,
+  "record": ["per-run milliseconds", "p50", "p95", "p99", "RSS", "PyTorch CUDA allocated and reserved peaks when selected"],
+  "exclusions": ["real camera accuracy", "external traffic generation", "simultaneous CUDA training and inference"]
+}
