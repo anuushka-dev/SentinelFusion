@@ -7,7 +7,7 @@ COPY frontend/src ./src
 RUN npm run build
 
 FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
-FROM python:3.15.2-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS build
+FROM python:3.15.2-slim-bookworm AS build
 COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
 ARG VISION_EXTRA=""
@@ -21,13 +21,11 @@ RUN set -eu; \
     if [ "$TRAINING" = 1 ]; then set -- "$@" --group ml; fi; \
     uv sync "$@"
 
-FROM python:3.15.2-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+FROM python:3.15.2-slim-bookworm
 WORKDIR /app
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
-    && apt-get install -y --no-install-recommends libgomp1 \
-        libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 \
-        openssl-provider-legacy=3.5.10-1~deb13u1 libzstd1=1.5.7+dfsg-1+deb13u1 \
+    && apt-get install -y --no-install-recommends libgomp1 libssl3 openssl libzstd1 \
     && rm -rf /var/lib/apt/lists/* \
     && python -m pip uninstall --yes pip
 COPY --from=build /app/.venv ./.venv
