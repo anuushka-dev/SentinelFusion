@@ -2,6 +2,26 @@
 
 SentinelFusion is a local dashboard for reviewing network events and optional person counts. The service runs in Ubuntu on WSL2 and pairs with a Windows browser. Network alerts and camera observations remain separate. Live inputs require permission.
 
+## Run in GitHub Codespaces
+
+[Open SentinelFusion local checks in Codespaces](https://codespaces.new/anuushka-dev/SentinelFusion). Choose `V1`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+
+```sh
+bash .devcontainer/run.sh
+```
+
+The codespace runs the Linux service with sensors and delivery off. It builds the dashboard and installs the CPU dependencies for the offline tests. In a second terminal, run the checks against loopback.
+
+```sh
+curl -fsS http://127.0.0.1:8010/api/v1/health
+curl -fsS http://127.0.0.1:8010/api/v1/readiness
+.venv/bin/python -m pytest -q
+```
+
+Keep port 8010 private. The service accepts local browser origins only. Use the [WSL installation](docs/installation.md) for pairing, archived models and authorized live inputs.
+
+Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+
 ## Start with replay
 
 1. Follow the [installation guide](docs/installation.md) to set up the service and build the dashboard.
