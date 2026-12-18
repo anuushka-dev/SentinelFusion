@@ -17,7 +17,7 @@ The codespace runs the Linux service with sensors and delivery off. It builds th
 ```sh
 curl -fsS http://127.0.0.1:8010/api/v1/health
 curl -fsS http://127.0.0.1:8010/api/v1/readiness
-.venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python -m pytest -q
 ```
 
 Keep port 8010 private. The service accepts local browser origins only. Use the [WSL installation](docs/installation.md) for pairing, archived models and authorized live inputs.
