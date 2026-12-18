@@ -4,7 +4,9 @@ SentinelFusion is a local dashboard for reviewing network events and optional pe
 
 ## Run in GitHub Codespaces
 
-[Open SentinelFusion local checks in Codespaces](https://codespaces.new/anuushka-dev/SentinelFusion). Choose `V1`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+[Open SentinelFusion local checks in Codespaces](https://codespaces.new/anuushka-dev/SentinelFusion). Choose `V1` and select **Automatic demo** under **Dev container configuration**. Click **Create codespace**. Setup starts the project and checks that it responds. Open `.devcontainer/demo/startup.log` to see progress and look for `Ready`. Keep ports private.
+
+For manual startup, use the default configuration and run this in **Terminal → New Terminal** from the repository root.
 
 ```sh
 bash .devcontainer/run.sh
@@ -20,7 +22,7 @@ curl -fsS http://127.0.0.1:8010/api/v1/readiness
 
 Keep port 8010 private. The service accepts local browser origins only. Use the [WSL installation](docs/installation.md) for pairing, archived models and authorized live inputs.
 
-Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+For manual runs, press **Ctrl+C** to stop the server. For either mode, save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage. The automatic demo starts again when you resume the codespace.
 
 ## Start with replay
 

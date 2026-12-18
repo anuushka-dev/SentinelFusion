@@ -1,0 +1,23 @@
+{
+  "name": "Automatic demo",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "build": {
+    "dockerfile": "../Dockerfile"
+  },
+  "postStartCommand": "bash .devcontainer/demo/start.sh",
+  "waitFor": "postStartCommand",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    }
+  }
+}
