@@ -94,6 +94,30 @@ Open [the local dashboard](http://localhost:8000/) and enter the code. A code is
 
 Choose **Run archived replay** to score the local held-out flows after preparing the dataset and training XGBoost. The dashboard shows generated predictions and any resulting replay alerts. It keeps throughput and camera panels empty until the selected mode has those observations.
 
+## Fresh-clone offline replay (Linux or WSL)
+
+This procedure requires the audited dataset archive described in [the dataset card](dataset-card.md). The archive and trained model are not assumed to exist in a fresh checkout. Use a new state directory to avoid accidentally reusing previous artifacts.
+
+~~~bash
+git clone --branch V1 https://github.com/anuushka-dev/SentinelFusion.git
+cd SentinelFusion
+bash scripts/setup-wsl.sh
+export UV_PROJECT_ENVIRONMENT="$(bash scripts/setup-wsl.sh --print-env)"
+uv_bin="$(bash scripts/setup-wsl.sh --print-uv)"
+export PATH="$UV_PROJECT_ENVIRONMENT/bin:$PATH"
+export STATE_DIR="$(mktemp -d)"
+"$uv_bin" sync --locked --group ml
+npm --prefix frontend ci
+npm --prefix frontend run build
+sentinelfusion data prepare --archive /absolute/path/to/Cyber_Risk_Detection_System.zip
+sentinelfusion data validate
+sentinelfusion train network --config configs/training/network.toml
+sentinelfusion evaluate --model-id xgboost
+sentinelfusion serve
+~~~
+
+In another terminal, use the same virtual environment and exact STATE_DIR value, then run `sentinelfusion pair`. Open http://localhost:8000/ and enter the pairing code. Choose **Offline replay → Run archived replay**. Confirm that predictions appear and that the replay is distinguished from live capture. Record the commit SHA, dataset hash, evaluation output and replay result. Do not report a successful fresh-clone reproduction until these steps have actually passed. Keep the archive and private state out of Git.
+
 ## Enable approved features
 
 Use process environment overrides or a private local `.env` based on [the sample settings](../.env.example). Capture, camera and outbound integrations default to disabled. WSL interface counters require an explicitly authorized interface. Flow classification also needs the packet-socket permission, an installed network model and compatible observed features.
